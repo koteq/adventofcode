@@ -51,5 +51,6 @@ func main() {
 	input, _ := os.ReadFile("in")
 	barcodes := bytes.Fields(input)
 	answer := solve(barcodes)
-	fmt.Printf("part one %d", answer)
+	answer2 := solve2(barcodes)
+	fmt.Printf("part one %d\npart two %d", answer, answer2)
 }
