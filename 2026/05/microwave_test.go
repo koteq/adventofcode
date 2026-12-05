@@ -113,3 +113,15 @@ func TestSeq(t *testing.T) {
 		}
 	}
 }
+
+func TestSafety(t *testing.T) {
+	m := Microwave{4096}
+	m.Multiply(2)
+	if m.display != 8192 {
+		t.Errorf("got %d; want %d", m.display, 8192)
+	}
+	m.Multiply(2)
+	if m.display != 8192 {
+		t.Errorf("got %d; want %d", m.display, 8192)
+	}
+}

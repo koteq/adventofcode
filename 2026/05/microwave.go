@@ -11,14 +11,21 @@ type Microwave struct {
 }
 
 func (m *Microwave) Append(digit int) {
-	if m.display != 0 {
-		m.display *= 10
+	val := m.display
+	if val != 0 {
+		val *= 10
 	}
-	m.display += digit
+	val += digit
+	if val < 10000 {
+		m.display = val
+	}
 }
 
 func (m *Microwave) Multiply(digit int) {
-	m.display *= digit
+	val := m.display * digit
+	if val < 10000 {
+		m.display = val
+	}
 }
 
 func (m *Microwave) Divide(digit int) {
@@ -41,7 +48,9 @@ func (m *Microwave) Oct() {
 	if err != nil {
 		panic(err)
 	}
-	m.display = val
+	if val < 10000 {
+		m.display = val
+	}
 }
 
 func (m *Microwave) Bksp() {

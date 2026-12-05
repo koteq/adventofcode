@@ -33,6 +33,7 @@ func solve(input []byte) int {
 func main() {
 	input := []byte("[/3] [1->9] [1] [*5] [6] [bksp] [0->8] [oct] [*7]")
 	answer := solve(input)
+	answer2 := solve2(input)
 
-	fmt.Printf("part one %v", answer)
+	fmt.Printf("part one %d\npart two %d", answer, answer2)
 }
