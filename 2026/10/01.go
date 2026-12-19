@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"slices"
 )
 
 type Coord struct {
@@ -28,11 +29,11 @@ func (p Path) Adjacent(at Coord) []Coord {
 type Region struct {
 	path     Path
 	robots   []Coord
-	shelters map[Coord]struct{}
+	shelters []Coord
 }
 
 func NewRegion(input [][]byte) *Region {
-	r := Region{path: make(Path), shelters: make(map[Coord]struct{})}
+	r := Region{path: make(Path)}
 	for y, row := range input {
 		for x, chr := range row {
 			if chr == '.' || chr == '@' || chr == 'S' {
@@ -41,7 +42,7 @@ func NewRegion(input [][]byte) *Region {
 				if chr == '@' {
 					r.robots = append(r.robots, pos)
 				} else if chr == 'S' {
-					r.shelters[pos] = struct{}{}
+					r.shelters = append(r.shelters, pos)
 				}
 			}
 		}
@@ -49,7 +50,7 @@ func NewRegion(input [][]byte) *Region {
 	return &r
 }
 
-func (r *Region) FewestInstruction() int {
+func (r *Region) FewestInstructions() int {
 	total := 0
 	for _, robot := range r.robots {
 		total += r.ShortestPathToShelter(robot)
@@ -73,7 +74,7 @@ func (r *Region) ShortestPathToShelter(src Coord) int {
 				dist := curr.dist + 1
 				visited[adj] = struct{}{}
 				queue = append(queue, State{adj, dist})
-				if _, ok := r.shelters[adj]; ok {
+				if slices.Contains(r.shelters, adj) {
 					result = min(result, dist)
 				}
 			}
@@ -90,7 +91,7 @@ func solve(input []byte) int {
 	}
 	answer := 1
 	for _, region := range regions {
-		answer *= region.FewestInstruction()
+		answer *= region.FewestInstructions()
 	}
 	return answer
 }
@@ -101,5 +102,6 @@ func main() {
 		panic(err)
 	}
 	answer := solve(input)
-	fmt.Printf("part one %d\n", answer)
+	answer2 := solve2(input)
+	fmt.Printf("part one %d\npart two %d\n", answer, answer2)
 }
